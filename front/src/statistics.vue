@@ -1,5 +1,5 @@
 <template>
-                    <div class="dashboard-grid">
+                    <div class="statistique-grid">
                         <div class="card">
                             <h3 class="card-title"><i class="fas fa-chart-pie"></i> Workout Breakdown</h3>
                             <div class="chart-container">

@@ -18,8 +18,8 @@
                         <span class="badge-icon">🏋️‍♂️</span>
                         <span class="badge-text">{{nameGym}}</span>
                     </div>
-                    <h1>Crée ton Profil <span class="highlight">Fitness</span></h1>
-                    <p>Rejoins la communauté des athlètes</p>
+                    <h1>Create your <span class="highlight">Fitness</span> Profile</h1>
+                    <p>Join the athlete community</p>
                     <div class="progress-steps">
                         <div v-for="(step, idx) in steps" :key="idx" 
                              :class="['step', { active: currentStep === idx, completed: currentStep > idx }]"
@@ -34,35 +34,40 @@
                     <!-- Slide 1 -->
                     <div class="slide" :class="{ active: currentStep === 0 }">
                         <div class="slide-content">
-                            <h2><span class="section-icon">👤</span> Informations Personnelles</h2>
+                            <h2><span class="section-icon">👤</span> Personal Info</h2>
                             <div class="form-group">
-                                <label>Nom complet <span class="required">*</span></label>
-                                <input type="text" v-model="formData.fullName" placeholder="Jean Dupont" @blur="validateField('fullName')">
+                                <label>Full name <span class="required">*</span></label>
+                                <input type="text" v-model="formData.fullName" placeholder="your full name" @blur="validateField('fullName')">
                                 <span v-if="errors.fullName" style="color:#ff6b6b; font-size:0.75rem;">{{ errors.fullName }}</span>
                             </div>
                             <div class="form-group">
                                 <label>Email <span class="required">*</span></label>
-                                <input type="email" v-model="formData.email" placeholder="jean@exemple.com" @blur="validateField('email')">
+                                <input type="email" v-model="formData.email" placeholder="name@exemple.com" @blur="validateField('email')">
                                 <span v-if="errors.email" style="color:#ff6b6b; font-size:0.75rem;">{{ errors.email }}</span>
+                            </div>
+                            <div class="form-group">
+                                <label>Password <span class="required">*</span></label>
+                                <input type="password" v-model="formData.password"  @blur="validateField('password')">
+                                <span v-if="errors.password" style="color:#ff6b6b; font-size:0.75rem;">{{ errors.password }}</span>
                             </div>
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label>Âge <span class="required">*</span></label>
+                                    <label>Age <span class="required">*</span></label>
                                     <input type="number" v-model="formData.age" placeholder="25" @blur="validateField('age')">
                                     <span v-if="errors.age" style="color:#ff6b6b; font-size:0.75rem;">{{ errors.age }}</span>
                                 </div>
                                 <div class="form-group">
-                                    <label>Genre <span class="required">*</span></label>
+                                    <label>Gender <span class="required">*</span></label>
                                     <div class="gender-options">
-                                        <label class="radio-label"><input type="radio" value="masculin" v-model="formData.sexe"><span class="radio-custom"></span><span class="gender-icon">♂️</span> Homme</label>
-                                        <label class="radio-label"><input type="radio" value="feminin" v-model="formData.sexe"><span class="radio-custom"></span><span class="gender-icon">♀️</span> Femme</label>
+                                        <label class="radio-label"><input type="radio" value="masculin" v-model="formData.sexe"><span class="radio-custom"></span><span class="gender-icon">♂️</span> Male</label>
+                                        <label class="radio-label"><input type="radio" value="feminin" v-model="formData.sexe"><span class="radio-custom"></span><span class="gender-icon">♀️</span> Female</label>
                                         <!--<label class="radio-label"><input type="radio" value="autre" v-model="formData.sexe"><span class="radio-custom"></span><span class="gender-icon">🌈</span> Autre</label>-->
                                     </div>
                                 </div>
                             </div>
                             <div class="form-row">
-                                <div class="form-group"><label>Taille (cm)</label><input type="number" v-model="formData.height" placeholder="175"></div>
-                                <div class="form-group"><label>Poids (kg)</label><input type="number" v-model="formData.weight" placeholder="70"></div>
+                                <div class="form-group"><label>Height (cm)</label><input type="number" v-model="formData.height" placeholder="175" required></div>
+                                <div class="form-group"><label>Weight (kg)</label><input type="number" v-model="formData.weight" placeholder="70" required></div>
                             </div>
                         </div>
                     </div>
@@ -70,8 +75,8 @@
                     <!-- Slide 2 -->
                     <div class="slide" :class="{ active: currentStep === 1 }">
                         <div class="slide-content">
-                            <h2><span class="section-icon">🎯</span> Niveau & Objectifs</h2>
-                            <div class="form-group"><label>Niveau <span class="required">*</span></label>
+                            <h2><span class="section-icon">🎯</span> Level</h2>
+                            <div class="form-group"><label>Level <span class="required">*</span></label>
                                 <div class="level-cards">
                                     <div v-for="lvl in fitnessLevels" :key="lvl.value" :class="['level-card', { active: formData.level === lvl.value }]" @click="formData.level = lvl.value">
                                         <div class="level-icon">{{ lvl.icon }}</div><div class="level-name">{{ lvl.name }}</div><div class="level-desc">{{ lvl.description }}</div>
@@ -85,18 +90,18 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="form-group"><label>Objectif spécifique</label><textarea v-model="formData.specificGoal" rows="2" placeholder="Ex: Battre mon record, perdre 5kg..."></textarea></div>
-                            <div class="form-group"><label>Objectif calorique (kcal/jour)</label><input type="number" v-model="formData.calorieGoal" placeholder="2000"></div>
+                            <div class="form-group"><label>Specific Objective</label><textarea v-model="formData.specificGoal" rows="2" placeholder="Ex: Breaking my record, losing 5kg..."></textarea></div>
+                            <div class="form-group"><label>Calorie goal (kcal/day)</label><input type="number" v-model="formData.calorieGoal" placeholder="2000" required></div>
                         </div>
                     </div>
 
                     <!-- Slide 3 -->
                     <div class="slide" :class="{ active: currentStep === 2 }">
                         <div class="slide-content">
-                            <h2><span class="section-icon">📅</span> Planning d'Entraînement</h2>
-                            <div class="form-group"><label>Jours par semaine</label><div class="days-selector"><button v-for="n in 7" :key="n" type="button" :class="['day-btn', { active: formData.trainingDays === n }]" @click="formData.trainingDays = n">{{ n }}</button></div><div class="training-tip">💡 {{ getTrainingTip }}</div></div>
-                            <div class="form-group"><label>Jours d'entraînement</label><div class="week-selector"><button v-for="day in weekDays" :key="day.value" type="button" :class="['week-btn', { active: formData.sessionsDays.includes(day.value) }]" @click="toggleDay(day.value)">{{ day.name }}</button></div><div v-if="formData.sessionsDays.length !== formData.trainingDays" class="warning-tip">⚠️ {{ formData.sessionsDays.length }}/{{ formData.trainingDays }} jours sélectionnés</div></div>
-                            <div class="form-row"><div class="form-group"><label>Durée par séance</label><select v-model="formData.dureeEntrainement"><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="75">75 min</option><option value="90">90 min</option><option value="120">120 min</option></select></div><div class="form-group"><label>Créneau horaire</label><div class="time-buttons"><button type="button" :class="['time-btn', { active: formData.timePreference === 'morning' }]" @click="formData.timePreference = 'morning'">🌅 Matin</button><button type="button" :class="['time-btn', { active: formData.timePreference === 'afternoon' }]" @click="formData.timePreference = 'afternoon'">☀️ Après-midi</button><button type="button" :class="['time-btn', { active: formData.timePreference === 'evening' }]" @click="formData.timePreference = 'evening'">🌙 Soir</button></div></div></div>
+                            <h2><span class="section-icon">📅</span> Training Schedule</h2>
+                            <div class="form-group"><label>Days per week</label><div class="days-selector"><button v-for="n in 7" :key="n" type="button" :class="['day-btn', { active: formData.trainingDays === n }]" @click="formData.trainingDays = n">{{ n }}</button></div><div class="training-tip">💡 {{ getTrainingTip }}</div></div>
+                            <div class="form-group"><label>Workout days</label><div class="week-selector"><button v-for="day in weekDays" :key="day.value" type="button" :class="['week-btn', { active: formData.sessionsDays.includes(day.value) }]" @click="toggleDay(day.value)">{{ day.name }}</button></div><div v-if="formData.sessionsDays.length !== formData.trainingDays" class="warning-tip">⚠️ {{ formData.sessionsDays.length }}/{{ formData.trainingDays }} Selected days</div></div>
+                            <div class="form-row"><div class="form-group"><label>Duration per session</label><select v-model="formData.dureeEntrainement"><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="75">75 min</option><option value="90">90 min</option><option value="120">120 min</option></select></div><div class="form-group"><label>Time Slot</label><div class="time-buttons"><button type="button" :class="['time-btn', { active: formData.timePreference === 'morning' }]" @click="formData.timePreference = 'morning'">🌅 Morning</button><button type="button" :class="['time-btn', { active: formData.timePreference === 'afternoon' }]" @click="formData.timePreference = 'afternoon'">☀️ Afternoon</button><button type="button" :class="['time-btn', { active: formData.timePreference === 'evening' }]" @click="formData.timePreference = 'evening'">🌙 Evening</button></div></div></div>
                         </div>
                     </div>
 
@@ -104,58 +109,81 @@
                     <div class="slide" :class="{ active: currentStep === 3 }">
                         <div class="slide-content">
                             <h2><span class="section-icon">🏋️‍♂️</span> Exercices & Programmes</h2>
-                            <div class="form-group"><label>Types d'exercices</label><div class="exercises-grid"><div v-for="ex in exerciseTypes" :key="ex.value" :class="['exercise-card', { selected: formData.exercises.includes(ex.value) }]" @click="toggleExercise(ex.value)"><div class="exercise-icon">{{ ex.icon }}</div><div class="exercise-info"><div class="exercise-name">{{ ex.name }}</div><div class="exercise-desc">{{ ex.description }}</div></div><div class="exercise-check">✓</div></div></div></div>
-                            <div class="form-group"><label>Programmes préférés</label><div class="programs-grid"><div v-for="prog in programsList" :key="prog.value" :class="['program-card', { selected: formData.programs.includes(prog.value) }]" @click="toggleProgram(prog.value)"><div class="program-icon">{{ prog.icon }}</div><div class="program-name">{{ prog.name }}</div></div></div></div>
-                            <div class="form-group"><label>Force maximale (kg) - 1RM</label><input type="number" v-model="formData.MaximumStrength" placeholder="90"></div>
+                            <div class="form-group"><label>Types of Exercises</label><div class="exercises-grid"><div v-for="ex in exerciseTypes" :key="ex.value" :class="['exercise-card', { selected: formData.exercises.includes(ex.value) }]" @click="toggleExercise(ex.value)"><div class="exercise-icon">{{ ex.icon }}</div><div class="exercise-info"><div class="exercise-name">{{ ex.name }}</div><div class="exercise-desc">{{ ex.description }}</div></div><div class="exercise-check">✓</div></div></div></div>
+                            <div class="form-group"><label>Preferred Programs</label><div class="programs-grid"><div v-for="prog in programsList" :key="prog.value" :class="['program-card', { selected: formData.programs.includes(prog.value) }]" @click="toggleProgram(prog.value)"><div class="program-icon">{{ prog.icon }}</div><div class="program-name">{{ prog.name }}</div></div></div></div>
+                            <div class="form-group"><label>Maximum force (kg) - 1WD</label><input type="number" v-model="formData.MaximumStrength" placeholder="90" required></div>
                         </div>
                     </div>
 
                     <!-- Slide 5 -->
                     <div class="slide" :class="{ active: currentStep === 4 }">
                         <div class="slide-content">
-                            <h2><span class="section-icon">✅</span> Validation & Récapitulatif</h2>
-                            <div class="form-group"><label>Blessures / limitations</label><textarea v-model="formData.medicalConstraints" rows="2" placeholder="Douleurs, blessures..."></textarea></div>
-                            <div class="form-group"><label class="checkbox-wrapper"><input type="checkbox" v-model="formData.newsletter"><span class="checkmark"></span><span>📧 Recevoir des conseils fitness</span></label></div>
-                            <div class="summary-box"><h3>📋 Récapitulatif</h3>
-                                <div class="summary-item"><strong>Nom:</strong> {{ formData.fullName || '-' }}</div>
+                            <h2><span class="section-icon">✅</span> Validation</h2>
+                            <div class="form-group"><label>Injuries / limitations</label><textarea v-model="formData.medicalConstraints" rows="2" placeholder="Douleurs, blessures..."></textarea></div>
+                            <div class="form-group"><label class="checkbox-wrapper"><input type="checkbox" v-model="formData.newsletter"><span class="checkmark"></span><span>📧 Receive fitness tips</span></label></div>
+                            <div class="summary-box"><h3>📋 Summary</h3>
+                                <div class="summary-item"><strong>Name:</strong> {{ formData.fullName || '-' }}</div>
                                 <div class="summary-item"><strong>Email:</strong> {{ formData.email || '-' }}</div>
-                                <div class="summary-item"><strong>Âge/Taille/Poids:</strong> {{ formData.age || '-' }} ans / {{ formData.height || '-' }} cm / {{ formData.weight || '-' }} kg</div>
-                                <div class="summary-item"><strong>Niveau:</strong> {{ getFitnessLevelLabel }}</div>
-                                <div class="summary-item"><strong>Objectif:</strong> {{ getPurposeLabel }}</div>
-                                <div class="summary-item"><strong>Planning:</strong> {{ formData.trainingDays }} jours/semaine ({{ getDaysLabel }})</div>
-                                <div class="summary-item"><strong>Durée:</strong> {{ formData.dureeEntrainement }} min / {{ formData.timePreference === 'morning' ? 'Matin' : formData.timePreference === 'afternoon' ? 'Après-midi' : 'Soir' }}</div>
+                                <div class="summary-item"><strong>Age Size/Weight :</strong> {{ formData.age || '-' }} years / {{ formData.height || '-' }} cm / {{ formData.weight || '-' }} kg</div>
+                                <div class="summary-item"><strong>Level:</strong> {{ getFitnessLevelLabel }}</div>
+                                <div class="summary-item"><strong>Purpose:</strong> {{ getPurposeLabel }}</div>
+                                <div class="summary-item"><strong>Planning:</strong> {{ formData.trainingDays }} Days/Week ({{ getDaysLabel }})</div>
+                                <div class="summary-item"><strong>Duration:</strong> {{ formData.dureeEntrainement }} min / {{ formData.timePreference === 'morning' ? 'Morning' : formData.timePreference === 'afternoon' ? 'Afternoon' : 'Night' }}</div>
                                 <div class="summary-item"><strong>Exercices:</strong> {{ getExercisesLabel || '-' }}</div>
                                 <div class="summary-item"><strong>Programmes:</strong> {{ getProgramsLabel || '-' }}</div>
-                                <div class="summary-item"><strong>Force max:</strong> {{ formData.MaximumStrength || '-' }} kg</div>
+                                <div class="summary-item"><strong>Max strength:</strong> {{ formData.MaximumStrength || '-' }} kg</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="navigation-buttons">
-                    <button class="nav-btn prev-btn" @click="prevStep" :disabled="currentStep === 0">← Précédent</button>
-                    <div class="step-indicator">{{ currentStep + 1 }} / {{ steps.length }}</div>
-                    <button v-if="currentStep < steps.length - 1" class="nav-btn next-btn" @click="nextStep">Suivant →</button>
+                    <button class="nav-btn prev-btn" @click="prevStep" :disabled="currentStep === 0">← Prev</button>
+                    <div class="step-indicator">
+                        <span>{{ currentStep + 1 }} / {{ steps.length }}</span>
+                        <span @click="openModal('login')" class="btnLogin">login</span>
+                    </div>
+                    <button v-if="currentStep < steps.length - 1" class="nav-btn next-btn" @click="nextStep">Next →</button>
                     <button v-else class="nav-btn submit-btn" @click="handleFormSubmit" :disabled="!isFormValid">💪 submit</button>
                 </div>
             </div>
+
+             <authentication
+      :is-open="modalState.visible" 
+      :mode="modalState.currentMode" 
+      @close="modalClose"
+      @success="handleAuth"
+    />
+        
 			</div>
 <!---->
 </template>
+<script>
+import {ref,computed,watch} from 'vue';
+const getStoredValue = localStorage.getItem("Type-Account-Fitness");
+
+export const typeAccount = ref("");
+
+export const TypeAccountProf = computed(() => {return {type:typeAccount.value,email:"",localId:"",viewAllUser:["user1","user2","user3"]}
+});
+
+watch(TypeAccountProf,(val) => {
+  if(val.type !== 'user')
+ localStorage.setItem('Type-Account-Fitness',JSON.stringify(val)) 
+},{deep:true})
+</script>
 <script setup>
 import { ref, reactive, computed, onMounted, defineEmits } from 'vue';
-import {user} from './stores/user.js';
-import {personalInfor} from './stores/user.js';
+import {user,personalInfor} from './stores/user.js';
+import authentication from './overlay.vue';
 
 const nameGym = personalInfor.value.GymName;
-// Définition des événements émis
 const emit = defineEmits(['form-submitted']);
 
-// --- État Réactif ---
 const currentStep = ref(0);
 const steps = [
   { title: 'Infos' },
-  { title: 'Niveau' },
+  { title: 'Level' },
   { title: 'Planning' },
   { title: 'Exercices' },
   { title: 'Validation' }
@@ -180,39 +208,40 @@ const formData = reactive({
   programs: [],
   MaximumStrength: null,
   medicalConstraints: '',
-  newsletter: false
+  newsletter: false,
+  password:null
 });
 
-const errors = reactive({ fullName: '', email: '', age: '' });
+const errors = reactive({ fullName: '', email: '', age: '',password:'' });
 
 // --- Listes de données (Statiques) ---
 const fitnessLevels = [
-  { value: 'beginner', name: 'Débutant', icon: '🌱', description: 'Je débute' },
-  { value: 'intermediate', name: 'Intermédiaire', icon: '💪', description: '2-3x/semaine' },
-  { value: 'advanced', name: 'Avancé', icon: '🏆', description: '4-5x/semaine' },
-  { value: 'athlete', name: 'Athlète', icon: '🔥', description: '6-7x/semaine' }
+  { value: 'beginner', name: 'Beginner', icon: '🌱', description: 'Just Starting Out' },
+  { value: 'intermediate', name: 'Intermediate', icon: '💪', description: '2-3x/week' },
+  { value: 'advanced', name: 'Advanced', icon: '🏆', description: '4-5x/semaine' },
+  { value: 'athlete', name: 'Athlete', icon: '🔥', description: '6-7x/week' }
 ];
 
 const fitnessGoals = [
-  { value: 'weight_loss', name: 'Perte de poids', icon: '⚖️' },
-  { value: 'muscle_gain', name: 'Prise de muscle', icon: '💪' },
-  { value: 'strength', name: 'Force', icon: '🏋️' }
+  { value: 'weight_loss', name: 'Weight loss', icon: '⚖️' },
+  { value: 'muscle_gain', name: 'Muscle gain', icon: '💪' },
+  { value: 'strength', name: 'Strength', icon: '🏋️' }
 ];
 
 const weekDays = [
-  { value: 'monday', name: 'LUN' }, { value: 'tuesday', name: 'MAR' },
-  { value: 'wednesday', name: 'MER' }, { value: 'thursday', name: 'JEU' },
-  { value: 'friday', name: 'VEN' }, { value: 'saturday', name: 'SAM' },
-  { value: 'sunday', name: 'DIM' }
+  { value: 'monday', name: 'MON' }, { value: 'tuesday', name: 'TUE' },
+  { value: 'wednesday', name: 'WED' }, { value: 'thursday', name: 'THU' },
+  { value: 'friday', name: 'FRI' }, { value: 'saturday', name: 'SAT' },
+  { value: 'sunday', name: 'SUN' }
 ];
 
 const exerciseTypes = [
-                { value: 'cardio', name: 'Cardio', icon: '🏃', description: 'Course, vélo' },
-                { value: 'strength', name: 'Musculation', icon: '🏋️', description: 'Haltères' },
+                { value: 'cardio', name: 'Cardio', icon: '🏃', description: 'Ride, Bike' },
+                { value: 'strength', name: 'Weightlifting', icon: '🏋️', description: 'Haltere' },
                 { value: 'crossfit', name: 'CrossFit', icon: '🔥', description: 'Intense' },
-                { value: 'yoga', name: 'Yoga', icon: '🧘', description: 'Flexibilité' },
-                { value: 'hiit', name: 'HIIT', icon: '⚡', description: 'Brûle-graisse' },
-                { value: 'bodyweight', name: 'Bodyweight', icon: '💪', description: 'Poids du corps' }
+                { value: 'yoga', name: 'Yoga', icon: '🧘', description: 'Flexibility' },
+                { value: 'hiit', name: 'HIIT', icon: '⚡', description: 'Fat burner effect' },
+                { value: 'bodyweight', name: 'Bodyweight', icon: '💪', description: 'Bodyweight Workout' }
             ];
 
             const programsList = [
@@ -227,33 +256,33 @@ const exerciseTypes = [
 // --- Computed Properties ---
 const isFormValid = computed(() => {
   return formData.fullName && formData.email && formData.age && formData.sexe &&
-         formData.level && formData.sessionsDays.length === formData.trainingDays;
+         formData.level && formData.sessionsDays.length === formData.trainingDays && formData.password;
 });
 
 const getFitnessLevelLabel = computed(() => {
   const lvl = fitnessLevels.find(l => l.value === formData.level);
-  return lvl ? lvl.name : 'Non spécifié';
+  return lvl ? lvl.name : 'No specifique';
 });
 
 const getPurposeLabel = computed(() => {
   const p = fitnessGoals.find(g => g.value === formData.purpose);
-  return p ? p.name : 'Non spécifié';
+  return p ? p.name : 'No specifique';
 });
 
 
 
 const getTrainingTip = computed(() => {
                 const days = formData.trainingDays;
-                if (days <= 2) return 'Parfait pour débuter, reste constant !';
-                if (days <= 4) return 'Rythme idéal pour progresser !';
-                if (days <= 6) return 'Intense ! N\'oublie pas la récupération';
-                return 'Attention au surentraînement';
+                if (days <= 2) return 'Perfect for getting started, stay consistent!';
+                if (days <= 4) return 'Ideal pace to progress!';
+                if (days <= 6) return 'Intense! Don\'t forget the recovery';
+                return 'Beware of overtraining';
             });
 
 
 
             const getDaysLabel = computed(() => {
-                if (!formData.sessionsDays.length) return 'Non spécifié';
+                if (!formData.sessionsDays.length) return 'No specifique';
                 return formData.sessionsDays.map(d => {
                     const day = weekDays.find(w => w.value === d);
                     return day ? day.name : d;
@@ -278,21 +307,27 @@ const getTrainingTip = computed(() => {
 // --- Méthodes ---
 const validateField = (field) => {
   if (field === 'fullName') {
-    errors.fullName = !formData.fullName.trim() ? 'Nom requis' : (formData.fullName.length < 2 ? 'Nom trop court' : '');
+    errors.fullName = !formData.fullName.trim() ? 'Name require' : (formData.fullName.length < 2 ? 'Too short name!' : '');
   }
   if (field === 'email') {
     const re = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
-    errors.email = !formData.email ? 'Email requis' : (!re.test(formData.email) ? 'Email invalide' : '');
+    errors.email = !formData.email ? 'Email require' : (!re.test(formData.email) ? 'Invalid Email' : '');
   }
   if (field === 'age') {
-    errors.age = !formData.age ? 'Âge requis' : (formData.age < 12 ? 'Âge minimum 12 ans' : '');
+    errors.age = !formData.age ? 'Age require' : (formData.age < 12 ? 'Minimum age : 12' : '');
   }
+
+  if (field === 'password') {
+    errors.password = !formData.password ? 'Password require' :(formData.password.length < 8 ? 'the length of the supper password must be 8' : '');
+  }
+
 };
 
 const validateStep = (step) => {
   if (step === 0) {
     validateField('fullName'); validateField('email'); validateField('age');
-    return !errors.fullName && !errors.email && !errors.age && formData.sexe;
+    validateField('password');
+    return !errors.fullName && !errors.email && !errors.age && formData.sexe && !errors.password;
   }
   if (step === 1) return formData.level !== '';
   if (step === 2) return formData.sessionsDays.length === formData.trainingDays;
@@ -303,7 +338,7 @@ const nextStep = () => {
   if (validateStep(currentStep.value)) {
     if (currentStep.value < steps.length - 1) currentStep.value++;
   } else {
-    alert('⚠️ Veuillez remplir les champs obligatoires.');
+    alert('⚠️ Please fill Mandatory Fields.');
   }
 };
 
@@ -327,7 +362,7 @@ const toggleGoal = (goal) => {
                     const order = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
                     formData.sessionsDays.sort((a,b) => order.indexOf(a) - order.indexOf(b));
                 } else {
-                    alert(`⚠️ Tu as déjà sélectionné ${formData.trainingDays} jours`);
+                    alert(`⚠️ You have already selected ${formData.trainingDays} days`);
                 }
             };
 
@@ -343,15 +378,107 @@ const toggleGoal = (goal) => {
                 else formData.programs.push(prog);
             };
 
-const handleFormSubmit = () => {
-  if (!isFormValid.value) return;
-  
+
+
+const modalState = reactive({
+  visible: false,
+  currentMode: 'login', //'login', 'signup', ou 'modify'
+});
+
+const openModal = (mode) => {
+  modalState.currentMode = mode;
+  modalState.visible = true;
+};
+
+const handleAuth = async (formData) => {
+  const { email,password } = formData;
+  //console.log(formData);
+
+  if (!email || !password) {
+    alert("Please fill out all blanks.");
+    return;
+  }
+
+  try {
+    const endpoint = modalState.currentMode === 'login' ? '/api/signIn' : '/api/modify';
+    
+    const resp = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' ,
+      'Accept': 'application/json'
+      },
+      body: JSON.stringify({ 
+        email: email,
+        password: password
+      })
+    });
+    //console.log(resp);
+
+    if (resp.ok) {
+      const data = await resp.json();
+      console.log("Auth Success:", data);
+
+      const welcomeMsg = modalState.currentMode === 'login' 
+        ? `\t\t${data.message}\nWelcome back, ${data.profil.fullName}!` 
+        : `Welcome ${data.profil.fullName}!`;
+
+      alert(welcomeMsg);
+      
+      localStorage.setItem('fitnessUser', JSON.stringify(data.profil));
+      emit('form-submitted', data.profil);
+      Object.assign(user,data.profil);
+
+      modalState.visible = false;
+      typeAccount.value = data.account;
+      TypeAccountProf.value.email= data.email
+      TypeAccountProf.value.localId = data.localId 
+
+      //console.log(typeAccount.value);  
+    } else {
+      const errorData = await resp.json();
+      alert(`Check your credentials \n Error:${errorData.error}`);
+      console.error(errorData);
+    }
+
+  } catch (error) {
+    console.error(`System error : ${error.message}`);
+    alert("The server could not be contacted");
+  }
+};
+
+const modalClose = () => {
+    modalState.visible = false;
+}
+
+
+const handleFormSubmit = async() => {
+    if (!isFormValid.value) return;
+  try{
+    //if (!isFormValid.value) return;
   const userObject = { ...formData, id: Date.now(), membersSince: new Date().toLocaleDateString('fr-FR') };
-  localStorage.setItem('fitnessUser', JSON.stringify(userObject));
-  emit('form-submitted', userObject);
-  Object.assign(user,userObject);
-  alert(`✅ Bienvenue ${userObject.fullName} !`);
-  console.log(userObject);
+  //console.log(userObject);
+
+    const resp = await fetch('/api/signUp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(userObject)
+            });
+
+            if (resp.ok) {
+                const data = await resp.json();
+                console.log(data);
+                alert(`✅ Welcome ${userObject.fullName} !`);
+                localStorage.setItem('fitnessUser', JSON.stringify(userObject));
+                emit('form-submitted', userObject);
+                Object.assign(user,userObject);
+            } else {
+                alert("Registration failed. Please try again.");
+            }
+    }catch(e){
+    console.error(`Error sign Up:${e.message}`)
+    alert(`Error sign Up:${e.message}`);
+  }
+
 };
 
 onMounted(() => {
@@ -359,17 +486,12 @@ onMounted(() => {
   if (saved) {
     try { Object.assign(formData, JSON.parse(saved)); 
     } catch(e) {
-     console.error("Erreur storage", e); }
+     console.error("Storage Error", e); 
+    }
   }
 });
 </script>
 <style scope>
-        /*body {
-            font-family: 'Segoe UI', 'Poppins', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-            overflow-x: hidden;
-            background: #0a0a0a;
-        }/*
-
 /* ========== BACKGROUND SALLE DE SPORT ========== */
         .gym-background {
             position: fixed;
@@ -456,16 +578,14 @@ onMounted(() => {
 
         /* ========== FORM WRAPPER ========== */
 		.form-wrapper-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
+    display: grid;
+    justify-content: center; 
+    align-content: center;   
+    /*min-height: 100vh;*/
+    }
 		
         .form-wrapper {
-            /*position: relative;
-            z-index: 1;*/
-            max-width: 480px;
-            /*margin: 30px auto;*/
+            min-width: 400px;
             background: rgb(18 18 25 / 54%);
             backdrop-filter: blur(12px);
             border-radius: 32px;
@@ -473,6 +593,7 @@ onMounted(() => {
             overflow: hidden;
             border: 1px solid rgba(255, 215, 0, 0.25);
             transition: all 0.3s ease;
+            font-family: 'Segoe UI', 'Poppins', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
         }
 
         /* ========== HEADER ========== */
@@ -586,9 +707,10 @@ onMounted(() => {
 
         /* Slides Container */
         .slides-container {
-            position: relative;
-            height: 325px;
-            overflow-y: overlay;
+    position: relative;
+    max-height: 50vh;
+    overflow-y: overlay;
+    scrollbar-gutter: stable both-edges;
         }
 
         .slide {
@@ -1053,8 +1175,21 @@ onMounted(() => {
         }
 
         .step-indicator {
-            color: rgba(255,255,255,0.6);
-            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+        }
+
+        .step-indicator .btnLogin{
+            border: 1px solid darkslategray;
+    padding: 2px 4px;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
         }
 
         /* Scrollbar */

@@ -98,7 +98,7 @@
       <div class="workout-log">
         <div class="log-entry">
           <div>
-            <div class="log-date">Aujourd'hui</div>
+            <div class="log-date">Today</div>
             <div class="log-exercises">6 exercices</div>
           </div>
           <div class="log-calories">450 cal</div>
@@ -133,11 +133,7 @@ const timerInterval = ref(null)
 
 // Références pour les graphiques
 const statsChart = ref(null)
-//const pieChart = ref(null);
-//const weightChart = ref(null);
 let statsChartInstance = null
-//let pieChartInstance = null;
-//let weightChartInstance = null;
 
 const darkMode = ref(false)
 
@@ -257,7 +253,7 @@ statsChartInstance = new Chart(statsCtx,{
     labels:personalInfor.value.sessionsDays,
     datasets: [
       {
-        label: 'Calories brûlées',
+        label: 'Calories burned',
         data: personalInfor.value.sessionsData,
         borderColor: '#3498db',
         backgroundColor: 'rgba(52, 152, 219, 0.1)',
@@ -299,3 +295,218 @@ statsChartInstance = new Chart(statsCtx,{
 
 })
 </script>
+<style scope>
+.content-area .card .timer-container {
+        text-align: center;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--primary-color), #3498db);
+        color: white;
+        border-radius: var(--border-radius);
+        margin-bottom: 20px;
+      }
+
+      .content-area .card .timer-display {
+        font-size: 3rem;
+        font-weight: bold;
+        margin: 20px 0;
+        font-family: monospace;
+        letter-spacing: 2px;
+      }
+
+      .content-area .card .timer-presets {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .content-area .card .timer-presets .timer-preset {
+        padding: 8px 15px;
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .content-area .card .timer-controls {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .content-area .card .timer-btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 50px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .content-area .card .timer-btn.start {
+        background-color: var(--success-color);
+        color: white;
+      }
+
+      .content-area .card .timer-btn.pause {
+        background-color: var(--warning-color);
+        color: white;
+      }
+
+      .content-area .card .timer-btn.reset {
+        background-color: var(--accent-color);
+        color: white;
+      }
+
+       /* Progress */
+       .content-area .card .progress-item{
+            margin-bottom: 20px;
+        }
+
+       .content-area .card .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+       .content-area .card .progress-bar {
+            height: 10px;
+            background-color: var(--light-color);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .content-area .card .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), #2ecc71);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Progress */
+        .progress-item {
+            margin-bottom: 20px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: var(--light-color);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), #2ecc71);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                -45deg, 
+                rgba(255, 255, 255, 0.2) 25%, 
+                transparent 25%, 
+                transparent 50%, 
+                rgba(255, 255, 255, 0.2) 50%, 
+                rgba(255, 255, 255, 0.2) 75%, 
+                transparent 75%, 
+                transparent
+            );
+            z-index: 1;
+            background-size: 50px 50px;
+            animation: move 2s linear infinite;
+            border-radius: 5px;
+        }
+
+         @keyframes move {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 50px 50px;
+            }
+        }
+
+        /* Workout Log */
+        .workout-log {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .log-date {
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .log-exercises {
+            color: #666;
+        }
+
+        /* Calculator */
+        .calculator {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .calculator input {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        .calculator button {
+            padding: 12px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .calculator button:hover {
+            background-color: #2980b9;
+        }
+
+        .result {
+            padding: 15px;
+            background-color: #e8f4fc;
+            border-radius: var(--border-radius);
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+</style>

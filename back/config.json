@@ -1,0 +1,6 @@
+{
+"PORT":3000, 
+"FIREBASE_API_KEY": "AIzaSyCJijpwX4uJQ_sz6jgtavuJHL9FfpLTTNo", 
+"OPENAI_API_KEY": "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",
+"ADMIN_EMAIL": "montrosehollenpaul@gmail.com" 
+}

@@ -1,5 +1,5 @@
 <template>
-                    <div class="exercise-list">
+                    <div class="programs-list">
                         <div class="exercise-card" v-for="program in programs" :key="program.id">
                             <div class="exercise-header">
                                 <div class="exercise-icon">

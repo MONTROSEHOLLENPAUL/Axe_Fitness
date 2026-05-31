@@ -39,3 +39,46 @@ import { ref,computed } from "vue";
                     { id: 6, name: 'Leg Press', muscleGroup: 'Jambes', sets: 4, reps: '10-12', rest: 90, color: 'linear-gradient(135deg, #1abc9c, #16a085)', icon: 'fas fa-shoe-prints' }
                 ]);
 </script>
+<style scope>
+/* Exercise List */
+        .exercise-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .exercise-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .exercise-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--secondary-color), #2ecc71);
+            color: white;
+        }
+
+        .exercise-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .exercise-body {
+            padding: 20px;
+        }
+
+        .exercise-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            color: #666;
+        }
+</style>

@@ -10,10 +10,10 @@ const gridColor = darkMode.value ? '#2c3e50' : '#e6e6e6';
 
 export function graphe(){
 // Références pour les graphiques
-const statsChart = ref(null);
+//const statsChart = ref(null);
 const pieChart = ref(null);
 const weightChart = ref(null);
-let statsChartInstance = null
+//let statsChartInstance = null
 let pieChartInstance = null;
 let weightChartInstance = null;
 
@@ -24,11 +24,11 @@ const monthOfYears = ['Jan', 'Fev', 'Mar', 'Avr', 'Mai', 'Juin','Juillet','Aout'
         //console.log(partOneY,partTwoY);
         //personalInfor.value.exercises
 
-        const monthInsc = parseInt(personalInfor.value.membersSince.split("/")[1]) - 1;
+        const monthInsc = parseInt(personalInfor.value.membersSince.split("/")[1]) - 1;//8/6/26=>6
         //console.log(monthOfYears[monthInsc]);
 
-        const tabTrainingShedule = ['Force', 'Cardio', 'Yoga', 'HIIT'];
-        const tabTrainingSheduleData = [40, 25,1, 15];
+        const tabTrainingShedule = ['Force','Cardio','Yoga', 'HIIT'];
+        const tabTrainingSheduleData = [1,1,1,1];
         const tabTrainingSheduleBgC =  ['#3498db','#2ecc71','#9b59b6','#f39c12']
         
 
